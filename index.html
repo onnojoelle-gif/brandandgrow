@@ -1283,6 +1283,7 @@
         </div>
 
         <input type="hidden" name="_subject" value="Nouvelle demande d'audit — Brand & Grow" />
+        <input type="hidden" name="_replyto" id="_replyto" />
         <input type="text" name="_gotcha" style="display:none" />
 
         <button type="submit" class="btn btn-gold form-submit">Réserver mon audit gratuit →</button>
@@ -1368,6 +1369,11 @@
       document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
       if (!isOpen) item.classList.add('open');
     });
+  });
+
+  /* ─── Mirror email → _replyto so Formspree notifications reply to prospect ─── */
+  document.getElementById('email').addEventListener('input', function() {
+    document.getElementById('_replyto').value = this.value;
   });
 
   /* ─── Formspree AJAX submit ─── */
