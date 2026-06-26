@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vous hésitez encore ? — Brand & Grow</title>
+  <meta name="description" content="Parlons de votre projet. Réservez un appel gratuit avec Joelle pour répondre à toutes vos questions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0D1B2A;
+      --gold: #D4A843;
+      --gold-light: #E8C56A;
+      --white: #FAFAFA;
+      --gray: #6B7280;
+      --light-gray: #F3F4F6;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--navy); line-height: 1.6; }
+    h1,h2,h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .btn {
+      display: inline-block;
+      padding: 16px 40px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all .22s;
+      letter-spacing: .04em;
+      text-align: center;
+    }
+    .btn-gold { background: var(--gold); color: var(--navy); border: 2px solid var(--gold); }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(212,168,67,.38); }
+
+    /* ── Nav ── */
+    nav {
+      background: var(--navy);
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(212,168,67,.12);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--white); }
+    .nav-logo span { color: var(--gold); }
+    .nav-link { font-size: .85rem; color: rgba(255,255,255,.55); transition: color .2s; }
+    .nav-link:hover { color: var(--gold); }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--navy);
+      padding: 80px 20px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(212,168,67,.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-emoji { font-size: 3.5rem; margin-bottom: 20px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(212,168,67,.1);
+      border: 1px solid rgba(212,168,67,.25);
+      color: var(--gold);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.9rem);
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero > div > p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.65);
+      line-height: 1.75;
+    }
+
+    /* ── Reasons section ── */
+    .reasons {
+      padding: 80px 20px;
+      background: var(--white);
+    }
+    .reasons-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .reasons-text h2 { font-size: 1.5rem; color: var(--navy); margin-bottom: 24px; }
+    .reasons-text h2 span { color: var(--gold); }
+    .reasons-list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+    .reasons-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: .92rem;
+      color: var(--navy);
+    }
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(212,168,67,.12);
+      border: 1px solid rgba(212,168,67,.3);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .cta-sub { font-size: .82rem; color: var(--gray); margin-top: 12px; }
+    .reasons-image { border-radius: 16px; overflow: hidden; box-shadow: 0 16px 48px rgba(13,27,42,.12); border: 1px solid #E5E7EB; }
+    .reasons-image img { width: 100%; display: block; }
+
+    /* ── Objections ── */
+    .objections {
+      padding: 80px 20px;
+      background: var(--light-gray);
+    }
+    .objections h2 { font-size: 1.5rem; text-align: center; color: var(--navy); margin-bottom: 12px; }
+    .objections > .container > p { text-align: center; color: var(--gray); margin-bottom: 44px; font-size: .9rem; }
+    .obj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .obj-card {
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 24px;
+      border-top: 3px solid var(--gold);
+    }
+    .obj-q { font-weight: 600; color: var(--navy); font-size: .88rem; margin-bottom: 10px; }
+    .obj-q::before { content: '❓ '; }
+    .obj-a { font-size: .84rem; color: var(--gray); line-height: 1.65; }
+    .obj-a::before { content: '✅ '; }
+
+    /* ── Social proof ── */
+    .proof {
+      padding: 80px 20px;
+      background: var(--navy);
+      text-align: center;
+    }
+    .proof h2 { font-size: 1.5rem; color: var(--white); margin-bottom: 8px; }
+    .proof h2 span { color: var(--gold); }
+    .proof > .container > p { color: rgba(255,255,255,.55); margin-bottom: 44px; font-size: .9rem; }
+    .proof-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(212,168,67,.15);
+      border-radius: 14px;
+      padding: 36px;
+      max-width: 640px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .proof-card::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 7rem;
+      color: rgba(212,168,67,.08);
+      position: absolute;
+      top: -10px;
+      left: 16px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .proof-badge {
+      display: inline-block;
+      background: rgba(212,168,67,.15);
+      color: var(--gold);
+      font-size: .75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .proof-quote {
+      font-size: 1rem;
+      color: var(--white);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .proof-author { display: flex; align-items: center; gap: 12px; justify-content: center; }
+    .proof-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #a07830);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .proof-name { font-weight: 600; color: var(--white); font-size: .88rem; }
+    .proof-role { font-size: .78rem; color: rgba(255,255,255,.45); }
+
+    /* ── Final CTA ── */
+    .final-cta {
+      padding: 96px 20px;
+      background: var(--gold);
+      text-align: center;
+    }
+    .final-cta h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--navy); margin-bottom: 12px; }
+    .final-cta p { color: rgba(13,27,42,.65); font-size: 1.05rem; margin-bottom: 36px; line-height: 1.7; }
+    .final-cta .call-note {
+      font-size: .82rem;
+      color: rgba(13,27,42,.5);
+      margin-top: 14px;
+    }
+    .btn-navy { background: var(--navy); color: var(--white); border: 2px solid var(--navy); }
+    .btn-navy:hover { background: #1a2e45; transform: translateY(-2px); }
+
+    /* ── Contact ── */
+    .contact-bar {
+      background: var(--navy);
+      padding: 28px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(212,168,67,.1);
+    }
+    .contact-bar p { font-size: .85rem; color: rgba(255,255,255,.45); line-height: 2; }
+    .contact-bar a { color: var(--gold); }
+
+    /* ── Footer ── */
+    footer {
+      background: #060e17;
+      text-align: center;
+      padding: 24px 20px;
+    }
+    footer p { font-size: .78rem; color: rgba(255,255,255,.25); }
+    footer a { color: var(--gold); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .reasons-inner { grid-template-columns: 1fr; gap: 36px; }
+      .obj-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav>
+  <a href="index.html" class="nav-logo">Brand <span>&</span> Grow</a>
+  <a href="vente.html" class="nav-link">Voir l'offre →</a>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-emoji">🤔</div>
+    <div class="hero-badge">Parlons de votre projet</div>
+    <h1>Vous hésitez encore ?<br><em>Parlons-en !</em></h1>
+    <p>Je vois que vous n'avez pas encore finalisé votre commande. Pas de souci, c'est une décision importante ! Je serais ravie d'échanger avec vous pour tout clarifier.</p>
+  </div>
+</section>
+
+<!-- ── Reasons ── -->
+<section class="reasons">
+  <div class="reasons-inner">
+    <div class="reasons-text">
+      <h2>Ce que nous ferons<br>ensemble lors de <span>notre appel</span></h2>
+      <ul class="reasons-list">
+        <li>
+          <div class="check-circle">✓</div>
+          <div>Répondre à <strong>toutes vos questions</strong> sur notre processus et nos livrables</div>
+        </li>
+        <li>
+          <div class="check-circle">✓</div>
+          <div>Comprendre <strong>vos besoins en détail</strong> et vous conseiller sur le meilleur package</div>
+        </li>
+        <li>
+          <div class="check-circle">✓</div>
+          <div>Vous montrer des <strong>exemples concrets</strong> de transformations de marques similaires à la vôtre</div>
+        </li>
+        <li>
+          <div class="check-circle">✓</div>
+          <div>Vous expliquer <strong>comment nous pouvons vraiment faire la différence</strong> pour votre marque</div>
+        </li>
+        <li>
+          <div class="check-circle">✓</div>
+          <div>Aucune pression — cet appel est <strong>100% gratuit et sans engagement</strong></div>
+        </li>
+      </ul>
+      <a href="https://calendly.com/brandandgrow" target="_blank" class="btn btn-gold">RÉSERVER UN APPEL GRATUIT →</a>
+      <p class="cta-sub">🕐 Je vous rappelle sous 24h !</p>
+    </div>
+    <div class="reasons-image">
+      <img src="images/social-profile.png" alt="Brand & Grow — ambiance de travail premium" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- ── Objections ── -->
+<section class="objections">
+  <div class="container">
+    <h2>Vous vous posez peut-être ces questions</h2>
+    <p>Voici les réponses aux hésitations les plus courantes.</p>
+    <div class="obj-grid">
+      <div class="obj-card">
+        <div class="obj-q">C'est trop cher pour moi.</div>
+        <div class="obj-a">Le tarif normal sera €1 490 pour le package Essentiel. Mais surtout — combien vous coûte votre invisibilité en ligne chaque mois en clients perdus ?</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-q">Je veux réfléchir encore.</div>
+        <div class="obj-a">Absolument ! Mais avec les 5 places fondateur à €599/mois, chaque jour d'hésitation est une économie de €200/mois qui disparaît. Appelez-moi — on en parle 15 minutes.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-q">Je ne suis pas sûr(e) des résultats.</div>
+        <div class="obj-a">C'est pour ça que je propose une garantie 30 jours satisfaction. Si vous n'êtes pas satisfait(e) du premier livrable, on recommence. Zéro risque pour vous.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-q">Je n'ai pas le temps pour ça.</div>
+        <div class="obj-a">Vous n'avez presque rien à faire ! Je gère tout. Vous remplissez un brief de 10 minutes, on se voit une fois, et je livre. Votre seul travail : dire oui ou non aux révisions.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Social proof ── -->
+<section class="proof">
+  <div class="container">
+    <h2>Elles ont <span>sauté le pas</span> — et elles ne le regrettent pas</h2>
+    <p>Voici ce que nos clientes disent après avoir travaillé avec Brand & Grow.</p>
+    <div class="proof-card">
+      <div class="proof-badge">Réservations +112% en 30 jours</div>
+      <p class="proof-quote">"J'ai hésité pendant 2 semaines. J'avais peur de dépenser sans savoir si ça marcherait. Joelle m'a appelée, a répondu à toutes mes questions et m'a expliqué exactement ce qu'elle allait faire. En un mois, mes réservations ont doublé. C'est le meilleur investissement que j'ai fait pour mon business."</p>
+      <div class="proof-author">
+        <div class="proof-avatar">MC</div>
+        <div>
+          <div class="proof-name">Marie-Claire D.</div>
+          <div class="proof-role">Esthéticienne — Bruxelles, Belgique</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Final CTA ── -->
+<section class="final-cta">
+  <div class="container">
+    <h2>Prenons 15 minutes pour en parler</h2>
+    <p>Un appel gratuit, sans engagement. Je vous explique tout, je réponds à toutes vos questions, et vous décidez librement. La seule chose que vous avez à perdre, c'est 15 minutes.</p>
+    <a href="https://calendly.com/brandandgrow" target="_blank" class="btn btn-navy">RÉSERVER MON APPEL GRATUIT →</a>
+    <p class="call-note">Appel de 15 minutes · Sans engagement · Je vous rappelle sous 24h</p>
+  </div>
+</section>
+
+<!-- ── Contact ── -->
+<div class="contact-bar">
+  <p>
+    Préférez-vous écrire ?
+    <a href="mailto:hello@brandandgrow.co">hello@brandandgrow.co</a>
+    · ou appelez directement :
+    <a href="tel:+33612345678">+33 6 12 34 56 78</a>
+    <br/>
+    <span style="font-size:.75rem;opacity:.6">Réponse garantie sous 24h ouvrées · Lundi à Samedi</span>
+  </p>
+</div>
+
+<!-- ── Footer ── -->
+<footer>
+  <p>© 2026 Brand & Grow · <a href="index.html">Accueil</a> · <a href="vente.html">Notre offre</a> · <a href="booking.html">Réserver un audit</a> · <a href="mailto:hello@brandandgrow.co">hello@brandandgrow.co</a></p>
+</footer>
+
+</body>
+</html>

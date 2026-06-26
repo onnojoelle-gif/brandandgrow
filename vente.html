@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offre Brand & Grow — Identité de marque premium</title>
+  <meta name="description" content="Une identité de marque stratégique et premium qui inspire confiance, attire vos clients idéaux et augmente vos ventes. 3 packages disponibles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0D1B2A;
+      --gold: #D4A843;
+      --gold-light: #E8C56A;
+      --white: #FAFAFA;
+      --gray: #6B7280;
+      --light-gray: #F3F4F6;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--navy); line-height: 1.6; }
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .btn {
+      display: inline-block;
+      padding: 16px 36px;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all .22s;
+      text-align: center;
+      border: 2px solid transparent;
+      letter-spacing: .04em;
+    }
+    .btn-gold { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,168,67,.35); }
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .divider { width: 56px; height: 3px; background: var(--gold); border-radius: 2px; }
+
+    /* ── Nav ── */
+    nav {
+      background: var(--navy);
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      border-bottom: 1px solid rgba(212,168,67,.12);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--white); }
+    .nav-logo span { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--navy); padding: 9px 22px; border-radius: 5px; font-weight: 700; font-size: .85rem; transition: background .2s; }
+    .nav-cta:hover { background: var(--gold-light); }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--navy);
+      padding: 100px 20px 80px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(212,168,67,.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .hero-text .section-label { margin-bottom: 16px; }
+    .hero-text h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .hero-text h1 em { color: var(--gold); font-style: italic; }
+    .hero-text p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.65);
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+    .hero-img-wrap {
+      position: relative;
+    }
+    .hero-img {
+      border-radius: 16px;
+      box-shadow: 0 32px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(212,168,67,.12);
+      width: 100%;
+    }
+
+    /* ── Deliverables ── */
+    .deliverables {
+      padding: 96px 20px;
+      background: var(--white);
+    }
+    .deliverables-inner { max-width: 1100px; margin: 0 auto; }
+    .del-header { text-align: center; margin-bottom: 56px; }
+    .del-header h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--navy); margin: 12px 0 8px; }
+    .del-header p { color: var(--gray); max-width: 540px; margin: 0 auto; }
+    .del-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .del-item {
+      background: var(--light-gray);
+      border-radius: 12px;
+      padding: 28px 22px;
+      border: 1px solid #E5E7EB;
+      border-top: 3px solid var(--gold);
+    }
+    .del-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .del-item h3 { font-size: .95rem; color: var(--navy); margin-bottom: 8px; }
+    .del-item p { font-size: .82rem; color: var(--gray); line-height: 1.65; }
+
+    /* ── Process ── */
+    .process {
+      padding: 96px 20px;
+      background: var(--navy);
+    }
+    .process-inner { max-width: 1100px; margin: 0 auto; }
+    .process-header { text-align: center; margin-bottom: 64px; }
+    .process-header h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--white); margin: 12px 0 8px; }
+    .process-header p { color: rgba(255,255,255,.55); max-width: 500px; margin: 0 auto; }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(to right, var(--gold), rgba(212,168,67,.1), var(--gold));
+      pointer-events: none;
+    }
+    .process-step {
+      text-align: center;
+      padding: 0 16px;
+      position: relative;
+    }
+    .step-num-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(212,168,67,.1);
+      border: 1px solid rgba(212,168,67,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .process-step h3 { font-size: .95rem; color: var(--white); margin-bottom: 8px; }
+    .process-step p { font-size: .82rem; color: rgba(255,255,255,.45); line-height: 1.65; }
+
+    /* ── Portfolio ── */
+    .portfolio {
+      padding: 96px 20px;
+      background: var(--light-gray);
+    }
+    .portfolio-inner { max-width: 1100px; margin: 0 auto; }
+    .portfolio-header { text-align: center; margin-bottom: 48px; }
+    .portfolio-header h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--navy); margin: 12px 0; }
+    .client-logos {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .client-logo {
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 18px 28px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+    .proof-img-wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,.1);
+    }
+    .proof-img { width: 100%; display: block; }
+
+    /* ── Testimonials ── */
+    .testimonials {
+      padding: 96px 20px;
+      background: var(--white);
+    }
+    .testimonials-inner { max-width: 900px; margin: 0 auto; }
+    .testimonials-header { text-align: center; margin-bottom: 48px; }
+    .testimonials-header h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--navy); margin: 12px 0; }
+    .test-card {
+      background: var(--navy);
+      border-radius: 16px;
+      padding: 44px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .test-card::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 10rem;
+      color: rgba(212,168,67,.08);
+      position: absolute;
+      top: -20px;
+      left: 20px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .test-quote {
+      font-size: 1.1rem;
+      color: var(--white);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .test-author { display: flex; align-items: center; gap: 16px; }
+    .test-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #a07830);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .test-name { font-weight: 600; color: var(--white); }
+    .test-role { font-size: .82rem; color: rgba(255,255,255,.5); margin-top: 2px; }
+    .test-badge {
+      display: inline-block;
+      background: rgba(212,168,67,.15);
+      color: var(--gold);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: .75rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    /* ── Pricing ── */
+    .pricing {
+      padding: 96px 20px;
+      background: var(--light-gray);
+    }
+    .pricing-inner { max-width: 1100px; margin: 0 auto; }
+    .pricing-header { text-align: center; margin-bottom: 56px; }
+    .pricing-header h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); color: var(--navy); margin: 12px 0 8px; }
+    .pricing-header p { color: var(--gray); max-width: 520px; margin: 0 auto; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .plan {
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      border-radius: 16px;
+      padding: 40px 32px;
+      transition: box-shadow .25s;
+    }
+    .plan:hover { box-shadow: 0 16px 48px rgba(0,0,0,.1); }
+    .plan.featured {
+      background: var(--navy);
+      border-color: var(--gold);
+      transform: scale(1.04);
+    }
+    .featured-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .plan-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .plan.featured .plan-name { color: var(--white); }
+    .plan-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      margin: 12px 0 4px;
+    }
+    .plan.featured .plan-price { color: var(--gold); }
+    .plan-period { font-size: .82rem; color: var(--gray); margin-bottom: 20px; }
+    .plan.featured .plan-period { color: rgba(255,255,255,.5); }
+    .plan-desc { font-size: .88rem; color: var(--gray); margin-bottom: 24px; line-height: 1.6; }
+    .plan.featured .plan-desc { color: rgba(255,255,255,.6); }
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: .88rem;
+      color: var(--navy);
+    }
+    .plan.featured .plan-features li { color: rgba(255,255,255,.82); }
+    .plan-features li::before {
+      content: '✔';
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .plan-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: .95rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all .2s;
+      border: 2px solid var(--navy);
+      background: transparent;
+      color: var(--navy);
+    }
+    .plan.featured .plan-btn { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+    .plan-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+    .plan.featured .plan-btn:hover { box-shadow: 0 8px 24px rgba(212,168,67,.4); }
+    .plan-note {
+      font-size: .75rem;
+      color: var(--gray);
+      text-align: center;
+      margin-top: 12px;
+    }
+    .plan.featured .plan-note { color: rgba(255,255,255,.4); }
+
+    /* ── CTA strip ── */
+    .cta-strip {
+      background: var(--gold);
+      padding: 72px 20px;
+      text-align: center;
+    }
+    .cta-strip h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .cta-strip p { color: rgba(13,27,42,.65); margin-bottom: 32px; font-size: 1.05rem; }
+    .btn-navy { background: var(--navy); color: var(--white); border: 2px solid var(--navy); }
+    .btn-navy:hover { background: #1a2e45; transform: translateY(-2px); }
+
+    /* ── Footer ── */
+    footer {
+      background: #060e17;
+      text-align: center;
+      padding: 32px 20px;
+    }
+    footer p { font-size: .8rem; color: rgba(255,255,255,.3); }
+    footer a { color: var(--gold); }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .del-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+      .process-steps::before { display: none; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .plan.featured { transform: none; }
+    }
+    @media (max-width: 600px) {
+      .del-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav>
+  <a href="index.html" class="nav-logo">Brand <span>&</span> Grow</a>
+  <a href="#pricing" class="nav-cta">Choisir mon offre</a>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="section-label">Identité de marque premium</span>
+      <h1>Votre image vend<br><em>avant même que vous parliez.</em></h1>
+      <p>Une identité de marque stratégique et premium qui inspire confiance, attire vos clients idéaux et augmente vos ventes — sans que vous ayez à lever le petit doigt.</p>
+      <a href="#pricing" class="btn btn-gold">CHOISIR MON OFFRE →</a>
+    </div>
+    <div class="hero-img-wrap">
+      <img src="images/solution-mockup.png" alt="Entrepreneuse française avec sa nouvelle identité de marque" class="hero-img" loading="eager" />
+    </div>
+  </div>
+</section>
+
+<!-- ── Deliverables ── -->
+<section class="deliverables">
+  <div class="deliverables-inner">
+    <div class="del-header">
+      <span class="section-label">Ce que vous recevez</span>
+      <h2>Tout ce dont votre marque a besoin pour rayonner</h2>
+      <p>Chaque livrable est conçu pour attirer vos clients idéaux et vous démarquer de vos concurrents.</p>
+    </div>
+    <div class="del-grid">
+      <div class="del-item">
+        <div class="del-icon">🎨</div>
+        <h3>Logo sur-mesure</h3>
+        <p>Un logo professionnel qui reflète votre identité et inspire confiance dès le premier regard.</p>
+      </div>
+      <div class="del-item">
+        <div class="del-icon">✨</div>
+        <h3>Identité visuelle complète</h3>
+        <p>Palette de couleurs, typographies, éléments graphiques — tout ce qui fait une marque cohérente.</p>
+      </div>
+      <div class="del-item">
+        <div class="del-icon">📱</div>
+        <h3>Templates réseaux sociaux</h3>
+        <p>10 templates Canva personnalisés à votre marque, prêts à utiliser sur Instagram et Facebook.</p>
+      </div>
+      <div class="del-item">
+        <div class="del-icon">📖</div>
+        <h3>Guide de marque détaillé</h3>
+        <p>Un document complet expliquant comment utiliser votre marque sur tous les supports.</p>
+      </div>
+      <div class="del-item">
+        <div class="del-icon">🌈</div>
+        <h3>Palette & typographies</h3>
+        <p>Les codes couleurs et polices exactes pour garder votre image cohérente partout.</p>
+      </div>
+      <div class="del-item">
+        <div class="del-icon">🖥️</div>
+        <h3>Direction créative site web</h3>
+        <p>Recommandations visuelles pour que votre site soit aligné avec votre nouvelle identité.</p>
+      </div>
+      <div class="del-item">
+        <div class="del-icon">📊</div>
+        <h3>Design feed Instagram</h3>
+        <p>Un plan de feed cohérent pour que votre compte Instagram attire et retienne l'attention.</p>
+      </div>
+      <div class="del-item">
+        <div class="del-icon">📁</div>
+        <h3>Fichiers sources complets</h3>
+        <p>Tous les fichiers vectoriels (AI, SVG, PDF, PNG) pour tous vos supports.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Process ── -->
+<section class="process">
+  <div class="process-inner">
+    <div class="process-header">
+      <span class="section-label" style="color:var(--gold)">Notre processus</span>
+      <h2 style="color:var(--white)">De la découverte au lancement<br>en 4 étapes simples</h2>
+      <p>Vous êtes guidé à chaque étape. Vous n'avez qu'à répondre à nos questions — on s'occupe du reste.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num-circle"><span class="step-num">01</span></div>
+        <h3>Découverte</h3>
+        <p>On apprend à connaître votre entreprise, vos valeurs et vos ambitions à travers notre brief en ligne.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num-circle"><span class="step-num">02</span></div>
+        <h3>Stratégie</h3>
+        <p>Nous créons une stratégie de marque sur-mesure, positionnée pour attirer vos clients idéaux.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num-circle"><span class="step-num">03</span></div>
+        <h3>Création</h3>
+        <p>Nous concevons votre identité visuelle complète — logo, couleurs, typographies, templates.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num-circle"><span class="step-num">04</span></div>
+        <h3>Lancement</h3>
+        <p>Votre marque est prête à attirer des clients. Livraison de tous les fichiers + guide de marque.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Portfolio / Social Proof ── -->
+<section class="portfolio">
+  <div class="portfolio-inner">
+    <div class="portfolio-header">
+      <span class="section-label">Des résultats qui parlent</span>
+      <h2>Elles nous ont fait confiance</h2>
+    </div>
+    <div class="client-logos">
+      <div class="client-logo">Maison Dorée</div>
+      <div class="client-logo">Lina Coaching</div>
+      <div class="client-logo">Atelier Amélie</div>
+      <div class="client-logo">Bloom Studio</div>
+    </div>
+    <div class="proof-img-wrap">
+      <img src="images/problem-feed.png" alt="Avant / Après — transformation de marque" class="proof-img" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- ── Testimonials ── -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-header">
+      <span class="section-label">Témoignages</span>
+      <h2>Ce que disent nos clientes</h2>
+    </div>
+    <div class="test-badge">Réservations doublées en 30 jours</div>
+    <div class="test-card">
+      <p class="test-quote">"En 30 jours, mes réservations ont doublé. Brand & Grow a transformé mon image en quelque chose de professionnel et mémorable. Mes clients me disent maintenant que mon compte Instagram est magnifique. Investir dans ma marque a été la meilleure décision que j'ai prise pour mon business."</p>
+      <div class="test-author">
+        <div class="test-avatar">SM</div>
+        <div>
+          <div class="test-name">Sophie Martin</div>
+          <div class="test-role">Esthéticienne — Bruxelles, Belgique</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Pricing ── -->
+<section class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <div class="pricing-header">
+      <span class="section-label">Tarifs</span>
+      <h2>Choisissez votre package</h2>
+      <p>Chaque package est une transformation complète. Choisissez celui qui correspond à vos ambitions.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <!-- Essentiel -->
+      <div class="plan">
+        <div class="plan-name">Essentiel</div>
+        <div class="plan-price">€1 490</div>
+        <div class="plan-period">paiement unique · livraison 7 jours</div>
+        <div class="plan-desc">Pour les entrepreneurs qui veulent une base solide pour démarrer avec professionnalisme.</div>
+        <ul class="plan-features">
+          <li>Logo principal (3 versions)</li>
+          <li>Palette de couleurs officielle</li>
+          <li>Sélection de typographies</li>
+          <li>Fichiers sources complets (AI, SVG, PNG)</li>
+          <li>1 révision incluse</li>
+        </ul>
+        <a href="booking.html" class="plan-btn">Commencer →</a>
+        <p class="plan-note">Idéal pour les nouveaux business</p>
+      </div>
+
+      <!-- Premium — featured -->
+      <div class="plan featured">
+        <div class="featured-tag">⭐ Le plus populaire</div>
+        <div class="plan-name">Premium</div>
+        <div class="plan-price">€2 490</div>
+        <div class="plan-period">paiement unique · livraison 10 jours</div>
+        <div class="plan-desc">La transformation complète qui donne envie à vos clients de vous choisir plutôt que vos concurrents.</div>
+        <ul class="plan-features">
+          <li>Tout le package Essentiel</li>
+          <li>Identité visuelle complète</li>
+          <li>Déclinaisons du logo (couleur, noir, blanc)</li>
+          <li>10 templates réseaux sociaux Canva</li>
+          <li>Guide de marque complet (20 pages)</li>
+          <li>Design feed Instagram</li>
+          <li>3 révisions incluses</li>
+        </ul>
+        <a href="booking.html" class="plan-btn">Commencer ma transformation →</a>
+        <p class="plan-note">Résultats garantis ou remboursés</p>
+      </div>
+
+      <!-- Excellence -->
+      <div class="plan">
+        <div class="plan-name">Excellence</div>
+        <div class="plan-price">€3 990</div>
+        <div class="plan-period">paiement unique · livraison 14 jours</div>
+        <div class="plan-desc">Pour les entreprises ambitieuses qui veulent une image irréprochable sur tous les supports.</div>
+        <ul class="plan-features">
+          <li>Tout le package Premium</li>
+          <li>Direction créative site web</li>
+          <li>Stratégie de contenu 3 mois</li>
+          <li>Accompagnement personnalisé 1 mois</li>
+          <li>Guide de marque premium (40 pages)</li>
+          <li>Appels hebdomadaires</li>
+          <li>Révisions illimitées</li>
+        </ul>
+        <a href="booking.html" class="plan-btn">Nous contacter →</a>
+        <p class="plan-note">Sur devis pour les groupes</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA strip ── -->
+<section class="cta-strip">
+  <div class="container">
+    <h2>Prêt à transformer votre marque ?</h2>
+    <p>Réservez votre appel découverte gratuit — sans engagement. On analyse votre situation et on vous dit exactement ce dont vous avez besoin.</p>
+    <a href="booking.html" class="btn btn-navy">COMMENCER MA TRANSFORMATION →</a>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <p>© 2026 Brand & Grow · <a href="index.html">Accueil</a> · <a href="booking.html">Réserver un audit</a> · <a href="mailto:hello@brandandgrow.co">hello@brandandgrow.co</a></p>
+</footer>
+
+</body>
+</html>

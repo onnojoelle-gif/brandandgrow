@@ -268,6 +268,45 @@
       font-weight: 700;
       flex-shrink: 0;
     }
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-img {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 16px;
+      box-shadow: 0 32px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(212,168,67,.15);
+      object-fit: cover;
+    }
+    .hero-badge-float {
+      position: absolute;
+      bottom: -16px;
+      left: -16px;
+      background: var(--gold);
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 14px 20px;
+      box-shadow: 0 8px 24px rgba(212,168,67,.4);
+      text-align: center;
+    }
+    .float-num {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .float-label {
+      display: block;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      opacity: .8;
+      margin-top: 3px;
+    }
 
     /* ─── Founder countdown ─────────────────────────────────── */
     .founder-banner {
@@ -335,6 +374,15 @@
 
     /* ─── Problems ──────────────────────────────────────────── */
     .problems { padding: 100px 0; background: var(--white); }
+    .problem-visual-wrap {
+      margin: 36px auto 0;
+      max-width: 740px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(13,27,42,.12);
+      border: 1px solid #E5E7EB;
+    }
+    .problem-visual { width: 100%; height: auto; display: block; }
     .problems-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -430,6 +478,19 @@
       padding: 40px 36px;
       position: relative;
       overflow: hidden;
+    }
+    .testimonial-img-card {
+      padding: 0;
+      background: transparent;
+    }
+    .testimonial-img-card::before { display: none; }
+    .testimonial-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      min-height: 260px;
     }
     .testimonial::before {
       content: '"';
@@ -847,7 +908,9 @@
       }
       nav.menu-open .nav-cta { display: block; margin: 0 20px 20px; width: calc(100% - 40px); }
       .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-      .hero-card { order: -1; }
+      .hero-visual { order: -1; }
+      .hero-badge-float { bottom: 8px; left: 8px; }
+      .testimonial-card-img { min-height: 200px; }
       .problems-grid { grid-template-columns: 1fr; }
       .solution-grid { grid-template-columns: 1fr; }
       .proof-grid { grid-template-columns: 1fr; }
@@ -909,33 +972,12 @@
         <p class="hero-note">Audit de 15 minutes · Sans engagement · Réponse sous 24h</p>
       </div>
 
-      <div class="hero-card">
-        <p class="hero-card-title">✦ Ce que vous recevez chaque mois</p>
-        <div class="hero-stats">
-          <div class="stat">
-            <div class="stat-num">12</div>
-            <div class="stat-label">Posts créés</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">1</div>
-            <div class="stat-label">Campagne publicitaire</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">€799</div>
-            <div class="stat-label">Par mois tout compris</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">0</div>
-            <div class="stat-label">Heure de votre temps</div>
-          </div>
+      <div class="hero-visual">
+        <img src="images/hero-mockup.png" alt="Brand &amp; Grow — identité de marque premium" class="hero-img" loading="eager" />
+        <div class="hero-badge-float">
+          <span class="float-num">€799</span>
+          <span class="float-label">/ mois tout compris</span>
         </div>
-        <ul class="hero-includes">
-          <li>Identité de marque complète (mois 1)</li>
-          <li>12 visuels + légendes en français</li>
-          <li>1 campagne Meta Ads configurée</li>
-          <li>Rapport de performance mensuel</li>
-          <li>Support email illimité</li>
-        </ul>
       </div>
     </div>
   </div>
@@ -970,6 +1012,9 @@
     <h2 class="section-title">Votre business est excellent.<br>Mais en ligne, personne ne le sait.</h2>
     <div class="divider"></div>
     <p class="section-sub">Vous travaillez dur. Vos clients sont satisfaits. Pourtant, votre présence digitale ne reflète pas la qualité de ce que vous faites.</p>
+    <div class="problem-visual-wrap">
+      <img src="images/problem-feed.png" alt="Avant / Après — feed Instagram professionnel vs amateur" class="problem-visual" loading="lazy" />
+    </div>
     <div class="problems-grid">
       <div class="problem-card">
         <div class="problem-icon">📉</div>
@@ -1041,16 +1086,8 @@
     <div class="divider"></div>
     <p class="section-sub">Deux entrepreneurs qui ont fait confiance à Brand & Grow dès le premier mois.</p>
     <div class="proof-grid">
-      <div class="testimonial">
-        <span class="result-badge">+112% de visibilité en 30 jours</span>
-        <p class="testimonial-quote">"Je n'avais pas de logo cohérent, pas de charte, rien. En un mois, Brand & Grow m'a livré une identité complète et mes 12 premiers posts. Mes clientes me disent maintenant que mon compte Instagram est 'magnifique'. C'est une autre dimension."</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">SL</div>
-          <div class="author-info">
-            <div class="name">Sophie L.</div>
-            <div class="role">Coach nutritionniste — Lyon, France</div>
-          </div>
-        </div>
+      <div class="testimonial testimonial-img-card">
+        <img src="images/testimonial-card.png" alt="Témoignage Sophie Martin — réservations doublées en 30 jours" class="testimonial-card-img" loading="lazy" />
       </div>
       <div class="testimonial">
         <span class="result-badge">Réservations doublées en 6 semaines</span>

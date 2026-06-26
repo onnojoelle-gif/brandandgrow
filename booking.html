@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Réservez votre audit — Brand & Grow</title>
+  <meta name="description" content="Réservez votre audit de marque gratuit. 30 minutes pour analyser votre image et vous donner un plan d'action personnalisé." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0D1B2A;
+      --gold: #D4A843;
+      --gold-light: #E8C56A;
+      --white: #FAFAFA;
+      --gray: #6B7280;
+      --light-gray: #F3F4F6;
+      --border: rgba(212,168,67,.25);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+    h1,h2,h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* ── Nav ── */
+    nav {
+      background: var(--navy);
+      padding: 0 20px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      border-bottom: 1px solid rgba(212,168,67,.15);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-back {
+      font-size: .85rem;
+      color: rgba(255,255,255,.6);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color .2s;
+    }
+    .nav-back:hover { color: var(--gold); }
+
+    /* ── Progress bar ── */
+    .progress-bar {
+      height: 3px;
+      background: rgba(212,168,67,.15);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 33%;
+      background: var(--gold);
+      transition: width .4s ease;
+    }
+
+    /* ── Hero ── */
+    .page-hero {
+      background: var(--navy);
+      padding: 64px 20px 52px;
+      text-align: center;
+    }
+    .step-badge {
+      display: inline-block;
+      background: rgba(212,168,67,.12);
+      border: 1px solid rgba(212,168,67,.3);
+      color: var(--gold);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .page-hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .page-hero h1 em { color: var(--gold); font-style: italic; }
+    .page-hero p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.65);
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── Trust icons ── */
+    .trust-bar {
+      background: rgba(212,168,67,.06);
+      border-bottom: 1px solid rgba(212,168,67,.12);
+      padding: 14px 20px;
+    }
+    .trust-items {
+      display: flex;
+      justify-content: center;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .82rem;
+      color: rgba(255,255,255,.7);
+      font-weight: 500;
+    }
+    .trust-item .ti-icon {
+      font-size: 1rem;
+    }
+
+    /* ── Main layout ── */
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 48px;
+      padding: 64px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .booking-left h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+    .booking-left > p {
+      color: var(--gray);
+      font-size: .9rem;
+      margin-bottom: 32px;
+    }
+
+    /* ── Calendar ── */
+    .calendar-wrap {
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    }
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .cal-month {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .cal-nav {
+      background: none;
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .2s;
+    }
+    .cal-nav:hover { border-color: var(--gold); color: var(--gold); }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-day-label {
+      text-align: center;
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--gray);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 6px 0;
+    }
+    .cal-day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all .15s;
+      border: 1px solid transparent;
+      color: var(--navy);
+    }
+    .cal-day:hover:not(.disabled):not(.past) {
+      background: rgba(212,168,67,.1);
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+    .cal-day.selected {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .cal-day.today {
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .cal-day.disabled,.cal-day.past {
+      color: #D1D5DB;
+      cursor: default;
+      pointer-events: none;
+    }
+    .cal-day.empty { pointer-events: none; }
+
+    /* ── Time slots ── */
+    .time-wrap {
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    }
+    .time-wrap h3 {
+      font-size: 1rem;
+      margin-bottom: 16px;
+      color: var(--navy);
+    }
+    .time-slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .time-slot {
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: .88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .15s;
+      color: var(--navy);
+      background: #fff;
+    }
+    .time-slot:hover:not(.taken) {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .time-slot.selected {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .time-slot.taken {
+      background: var(--light-gray);
+      color: #D1D5DB;
+      cursor: default;
+      text-decoration: line-through;
+    }
+    .time-note {
+      font-size: .75rem;
+      color: var(--gray);
+      margin-top: 12px;
+    }
+
+    /* ── Right form ── */
+    .booking-form {
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.06);
+      position: sticky;
+      top: 88px;
+    }
+    .booking-form h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+    .booking-form > p {
+      font-size: .85rem;
+      color: var(--gray);
+      margin-bottom: 28px;
+    }
+    .form-field {
+      margin-bottom: 18px;
+    }
+    .form-field label {
+      display: block;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: .02em;
+    }
+    .form-field input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      font-size: .9rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-field input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212,168,67,.12);
+    }
+    .form-field input::placeholder { color: #9CA3AF; }
+    .optional { font-size: .75rem; color: var(--gray); font-weight: 400; margin-left: 4px; }
+    .selected-slot-preview {
+      background: rgba(212,168,67,.08);
+      border: 1px solid rgba(212,168,67,.25);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: .85rem;
+      color: var(--navy);
+      margin-bottom: 20px;
+      display: none;
+    }
+    .selected-slot-preview.visible { display: block; }
+    .selected-slot-preview strong { color: var(--gold); }
+    .btn-submit {
+      width: 100%;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 15px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: .04em;
+      transition: all .22s;
+      margin-top: 6px;
+    }
+    .btn-submit:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,168,67,.35); }
+    .secure-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: .75rem;
+      color: var(--gray);
+      margin-top: 14px;
+    }
+
+    /* ── What to expect ── */
+    .expect-section {
+      background: var(--navy);
+      padding: 72px 20px;
+    }
+    .expect-section h2 {
+      font-size: 1.6rem;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .expect-section h2 span { color: var(--gold); }
+    .expect-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .expect-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(212,168,67,.15);
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+    }
+    .expect-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .expect-card h3 {
+      font-size: 1rem;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .expect-card p {
+      font-size: .85rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.65;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #060e17;
+      text-align: center;
+      padding: 28px 20px;
+    }
+    footer p {
+      font-size: .8rem;
+      color: rgba(255,255,255,.3);
+    }
+    footer a { color: var(--gold); }
+
+    /* ── Success state ── */
+    #booking-success {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    #booking-success.visible { display: block; }
+    .success-icon {
+      font-size: 3.5rem;
+      margin-bottom: 16px;
+    }
+    #booking-success h3 {
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    #booking-success p { font-size: .9rem; color: var(--gray); line-height: 1.7; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .booking-layout { grid-template-columns: 1fr; gap: 32px; }
+      .booking-form { position: static; }
+      .expect-grid { grid-template-columns: 1fr; }
+      .trust-items { gap: 16px; }
+      .time-slots { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav>
+  <a href="index.html" class="nav-logo">Brand <span>&</span> Grow</a>
+  <a href="index.html" class="nav-back">← Retour à l'accueil</a>
+</nav>
+<div class="progress-bar"><div class="progress-fill"></div></div>
+
+<!-- ── Hero ── -->
+<section class="page-hero">
+  <div class="step-badge">Étape 1 sur 2 — Réservation</div>
+  <h1>Réservez votre <em>audit de marque</em></h1>
+  <p>Un appel de 30 minutes pour analyser votre image et vous donner un plan d'action personnalisé — sans engagement.</p>
+</section>
+
+<!-- ── Trust bar ── -->
+<div class="trust-bar">
+  <div class="trust-items">
+    <div class="trust-item"><span class="ti-icon">✓</span> 100% Gratuit</div>
+    <div class="trust-item"><span class="ti-icon">✓</span> Sans Engagement</div>
+    <div class="trust-item"><span class="ti-icon">✓</span> Conseils Personnalisés</div>
+    <div class="trust-item"><span class="ti-icon">✓</span> Réponse sous 24h</div>
+  </div>
+</div>
+
+<!-- ── Booking layout ── -->
+<div class="booking-layout">
+
+  <!-- Left — calendar + time slots -->
+  <div class="booking-left">
+    <h2>Choisissez votre créneau</h2>
+    <p>Sélectionnez une date et un horaire pour votre audit de marque gratuit.</p>
+
+    <!-- Calendar -->
+    <div class="calendar-wrap">
+      <div class="cal-header">
+        <button class="cal-nav" id="prev-month">&#8249;</button>
+        <div class="cal-month" id="cal-month-label">Juillet 2026</div>
+        <button class="cal-nav" id="next-month">&#8250;</button>
+      </div>
+      <div class="cal-grid" id="cal-grid">
+        <!-- Generated by JS -->
+      </div>
+    </div>
+
+    <!-- Time slots -->
+    <div class="time-wrap">
+      <h3>Choisissez un horaire <span id="time-date-label" style="color:var(--gold)"></span></h3>
+      <div class="time-slots">
+        <div class="time-slot" data-time="09:00">09:00</div>
+        <div class="time-slot" data-time="10:00">10:00</div>
+        <div class="time-slot taken" data-time="11:00">11:00</div>
+        <div class="time-slot" data-time="14:00">14:00</div>
+        <div class="time-slot" data-time="15:00">15:00</div>
+        <div class="time-slot taken" data-time="16:00">16:00</div>
+      </div>
+      <p class="time-note">Tous les horaires sont indiqués en heure de Paris (CET/CEST). Durée : 30 minutes.</p>
+    </div>
+  </div>
+
+  <!-- Right — form -->
+  <div>
+    <div class="booking-form" id="booking-form-wrap">
+      <h3>Vos informations</h3>
+      <p>Remplissez ce formulaire pour confirmer votre réservation.</p>
+
+      <div class="selected-slot-preview" id="slot-preview">
+        Créneau sélectionné : <strong id="slot-text"></strong>
+      </div>
+
+      <form id="booking-form" action="https://formspree.io/f/mnjyaqne" method="POST">
+        <input type="hidden" name="_subject" value="Nouvelle réservation d'audit — Brand & Grow" />
+        <input type="hidden" name="_gotcha" style="display:none" />
+        <input type="hidden" name="creneau" id="hidden-slot" />
+
+        <div class="form-field">
+          <label for="nom">Nom complet</label>
+          <input type="text" id="nom" name="nom" placeholder="Sophie Martin" required />
+        </div>
+        <div class="form-field">
+          <label for="entreprise">Nom de votre entreprise</label>
+          <input type="text" id="entreprise" name="entreprise" placeholder="Ma Belle Boutique" required />
+        </div>
+        <div class="form-field">
+          <label for="email-b">Email</label>
+          <input type="email" id="email-b" name="email" placeholder="sophie@example.com" required />
+        </div>
+        <div class="form-field">
+          <label for="tel">Téléphone</label>
+          <input type="tel" id="tel" name="telephone" placeholder="+33 6 12 34 56 78" required />
+        </div>
+        <div class="form-field">
+          <label for="instagram">Instagram <span class="optional">(optionnel)</span></label>
+          <input type="text" id="instagram" name="instagram" placeholder="@mabelleboutique" />
+        </div>
+
+        <button type="submit" class="btn-submit">CONFIRMER MON RENDEZ-VOUS →</button>
+        <p class="secure-note">🔒 Vos informations sont 100% sécurisées et confidentielles.</p>
+      </form>
+
+      <div id="booking-success">
+        <div class="success-icon">✅</div>
+        <h3>Rendez-vous confirmé !</h3>
+        <p>Nous vous enverrons un email de confirmation sous 24h avec le lien de l'appel.<br><br>
+        En attendant, découvrez comment nous pouvons transformer votre marque.</p>
+        <br/>
+        <a href="vente.html" style="display:inline-block;background:var(--gold);color:var(--navy);padding:13px 28px;border-radius:8px;font-weight:700;font-size:.9rem;">Voir notre offre complète →</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── What to expect ── -->
+<section class="expect-section">
+  <div class="container">
+    <h2>Ce qui se passe lors de <span>votre audit</span></h2>
+    <div class="expect-grid">
+      <div class="expect-card">
+        <div class="expect-num">01</div>
+        <h3>Analyse de votre marque</h3>
+        <p>Nous examinons votre présence en ligne actuelle : logo, réseaux sociaux, cohérence visuelle.</p>
+      </div>
+      <div class="expect-card">
+        <div class="expect-num">02</div>
+        <h3>Identification des opportunités</h3>
+        <p>Nous identifions ce qui freine votre croissance et les 3 actions qui auront le plus d'impact.</p>
+      </div>
+      <div class="expect-card">
+        <div class="expect-num">03</div>
+        <h3>Plan d'action personnalisé</h3>
+        <p>Vous repartez avec un plan concret — que vous travailliez avec nous ou non.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <p>© 2026 Brand & Grow · <a href="index.html">Retour à l'accueil</a> · <a href="mailto:hello@brandandgrow.co">hello@brandandgrow.co</a></p>
+</footer>
+
+<script>
+  // ── Calendar ──
+  const days = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+  let currentDate = new Date(2026, 6, 1); // July 2026
+  let selectedDate = null;
+  let selectedTime = null;
+
+  const monthNames = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  const dayNames = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+  const today = new Date();
+
+  function renderCalendar() {
+    const grid = document.getElementById('cal-grid');
+    const label = document.getElementById('cal-month-label');
+    label.textContent = monthNames[currentDate.getMonth()] + ' ' + currentDate.getFullYear();
+    grid.innerHTML = '';
+
+    // Day labels (Mon–Sun starting Monday)
+    const orderedDays = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+    orderedDays.forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'cal-day-label';
+      el.textContent = d;
+      grid.appendChild(el);
+    });
+
+    const firstDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+    let startDow = firstDay.getDay(); // 0=Sun
+    // Adjust so Monday=0
+    startDow = (startDow + 6) % 7;
+
+    for (let i = 0; i < startDow; i++) {
+      const empty = document.createElement('div');
+      empty.className = 'cal-day empty';
+      grid.appendChild(empty);
+    }
+
+    const daysInMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).getDate();
+    for (let d = 1; d <= daysInMonth; d++) {
+      const el = document.createElement('div');
+      el.className = 'cal-day';
+      el.textContent = d;
+      const thisDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), d);
+      const isWeekend = thisDate.getDay() === 0 || thisDate.getDay() === 6;
+      const isPast = thisDate < today;
+      if (isPast) el.classList.add('past');
+      if (isWeekend) el.classList.add('disabled');
+      if (thisDate.toDateString() === today.toDateString()) el.classList.add('today');
+      if (selectedDate && thisDate.toDateString() === selectedDate.toDateString()) el.classList.add('selected');
+
+      if (!isPast && !isWeekend) {
+        el.addEventListener('click', () => selectDate(thisDate));
+      }
+      grid.appendChild(el);
+    }
+  }
+
+  function selectDate(date) {
+    selectedDate = date;
+    selectedTime = null;
+    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+    updateSlotPreview();
+    renderCalendar();
+    const label = document.getElementById('time-date-label');
+    const options = { weekday: 'long', day: 'numeric', month: 'long' };
+    label.textContent = '— ' + date.toLocaleDateString('fr-FR', options);
+  }
+
+  function updateSlotPreview() {
+    const preview = document.getElementById('slot-preview');
+    const text = document.getElementById('slot-text');
+    const hidden = document.getElementById('hidden-slot');
+    if (selectedDate && selectedTime) {
+      const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+      const dateStr = selectedDate.toLocaleDateString('fr-FR', options);
+      text.textContent = dateStr + ' à ' + selectedTime;
+      hidden.value = dateStr + ' à ' + selectedTime;
+      preview.classList.add('visible');
+    } else {
+      preview.classList.remove('visible');
+    }
+  }
+
+  document.getElementById('prev-month').addEventListener('click', () => {
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    renderCalendar();
+  });
+  document.getElementById('next-month').addEventListener('click', () => {
+    currentDate.setMonth(currentDate.getMonth() + 1);
+    renderCalendar();
+  });
+
+  document.querySelectorAll('.time-slot:not(.taken)').forEach(slot => {
+    slot.addEventListener('click', () => {
+      document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+      slot.classList.add('selected');
+      selectedTime = slot.dataset.time;
+      updateSlotPreview();
+    });
+  });
+
+  renderCalendar();
+
+  // ── Form submission ──
+  const form = document.getElementById('booking-form');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('.btn-submit');
+    btn.textContent = 'Confirmation en cours…';
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('booking-success').classList.add('visible');
+        // Redirect to sales page after 3s
+        setTimeout(() => { window.location.href = 'vente.html'; }, 3500);
+      } else {
+        btn.textContent = 'Erreur — réessayez';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = 'Erreur — réessayez';
+      btn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>

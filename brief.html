@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brief client — Brand & Grow</title>
+  <meta name="description" content="Complétez votre brief client pour démarrer votre transformation de marque avec Brand & Grow." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0D1B2A;
+      --gold: #D4A843;
+      --gold-light: #E8C56A;
+      --white: #FAFAFA;
+      --gray: #6B7280;
+      --light-gray: #F3F4F6;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--light-gray); color: var(--navy); line-height: 1.6; min-height: 100vh; }
+    h1,h2,h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Nav ── */
+    nav {
+      background: var(--navy);
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      border-bottom: 1px solid rgba(212,168,67,.12);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--white); }
+    .nav-logo span { color: var(--gold); }
+    .nav-help { font-size: .82rem; color: rgba(255,255,255,.55); transition: color .2s; }
+    .nav-help:hover { color: var(--gold); }
+
+    /* ── Progress bar ── */
+    .progress-bar { height: 3px; background: rgba(212,168,67,.15); }
+    .progress-fill { height: 100%; background: var(--gold); transition: width .35s ease; }
+
+    /* ── Page header ── */
+    .page-header {
+      background: var(--navy);
+      padding: 52px 24px 44px;
+      text-align: center;
+    }
+    .page-header .badge {
+      display: inline-block;
+      background: rgba(212,168,67,.1);
+      border: 1px solid rgba(212,168,67,.25);
+      color: var(--gold);
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .page-header h1 { font-size: clamp(1.5rem, 3.5vw, 2.2rem); color: var(--white); margin-bottom: 10px; }
+    .page-header p { font-size: .95rem; color: rgba(255,255,255,.55); max-width: 480px; margin: 0 auto; }
+
+    /* ── Layout ── */
+    .brief-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 0;
+      max-width: 1060px;
+      margin: 48px auto 80px;
+      padding: 0 20px;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      border-radius: 14px 0 0 14px;
+      padding: 32px 0;
+      border-right: none;
+    }
+    .sidebar-title {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gray);
+      padding: 0 24px 20px;
+      border-bottom: 1px solid #F0F0F0;
+    }
+    .sidebar-steps { list-style: none; padding: 16px 0; }
+    .sidebar-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 24px;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .sidebar-step:hover { background: var(--light-gray); }
+    .sidebar-step.active { background: rgba(212,168,67,.06); }
+    .sidebar-step.completed .step-dot { background: var(--gold); border-color: var(--gold); }
+    .sidebar-step.completed .step-dot::after { content: '✓'; color: var(--navy); font-size: .65rem; font-weight: 800; }
+    .step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #D1D5DB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--gray);
+      flex-shrink: 0;
+      transition: all .2s;
+    }
+    .sidebar-step.active .step-dot { border-color: var(--gold); color: var(--gold); background: rgba(212,168,67,.08); }
+    .step-text { font-size: .82rem; color: var(--gray); font-weight: 500; }
+    .sidebar-step.active .step-text { color: var(--navy); font-weight: 600; }
+
+    /* ── Form panel ── */
+    .form-panel {
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      border-radius: 0 14px 14px 0;
+      padding: 44px 44px 36px;
+    }
+    .step-panel { display: none; }
+    .step-panel.active { display: block; animation: fadeIn .25s ease; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    .step-panel h2 { font-size: 1.4rem; color: var(--navy); margin-bottom: 6px; }
+    .step-panel > p { font-size: .88rem; color: var(--gray); margin-bottom: 32px; }
+
+    /* ── Fields ── */
+    .field { margin-bottom: 22px; }
+    .field label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: .02em;
+    }
+    .optional { font-size: .72rem; color: var(--gray); font-weight: 400; margin-left: 4px; }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      font-size: .9rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212,168,67,.1);
+    }
+    .field textarea { min-height: 100px; resize: vertical; line-height: 1.6; }
+    .field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23D4A843' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+    .field input::placeholder,
+    .field textarea::placeholder { color: #9CA3AF; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* ── Checkbox group ── */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all .15s;
+      font-size: .88rem;
+      color: var(--navy);
+    }
+    .check-label:hover { border-color: var(--gold); background: rgba(212,168,67,.04); }
+    .check-label input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--gold); }
+
+    /* ── Personality pills ── */
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      padding: 9px 18px;
+      border: 1px solid #E5E7EB;
+      border-radius: 100px;
+      font-size: .85rem;
+      cursor: pointer;
+      transition: all .15s;
+      color: var(--navy);
+      user-select: none;
+    }
+    .pill:hover { border-color: var(--gold); color: var(--gold); }
+    .pill.selected { background: var(--gold); border-color: var(--gold); color: var(--navy); font-weight: 600; }
+
+    /* ── Nav buttons ── */
+    .step-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 32px;
+      border-top: 1px solid #F0F0F0;
+      margin-top: 32px;
+    }
+    .btn-prev {
+      background: none;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 11px 22px;
+      font-family: 'Inter', sans-serif;
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--gray);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .btn-prev:hover { border-color: var(--navy); color: var(--navy); }
+    .btn-next,
+    .btn-submit {
+      background: var(--gold);
+      border: 2px solid var(--gold);
+      border-radius: 8px;
+      padding: 12px 28px;
+      font-family: 'Inter', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      letter-spacing: .04em;
+      transition: all .2s;
+    }
+    .btn-next:hover,.btn-submit:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(212,168,67,.3); }
+    .step-counter { font-size: .78rem; color: var(--gray); }
+
+    /* ── Success ── */
+    #brief-success {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    #brief-success.visible { display: block; }
+    .success-icon-big { font-size: 4rem; margin-bottom: 20px; }
+    #brief-success h2 { font-size: 1.6rem; color: var(--navy); margin-bottom: 10px; }
+    #brief-success p { font-size: .92rem; color: var(--gray); margin-bottom: 28px; line-height: 1.7; }
+    #brief-success a {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--navy);
+      text-align: center;
+      padding: 24px 20px;
+    }
+    footer p { font-size: .78rem; color: rgba(255,255,255,.3); }
+    footer a { color: var(--gold); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .brief-layout { grid-template-columns: 1fr; gap: 16px; }
+      .sidebar { border-radius: 14px; border-right: 1px solid #E5E7EB; }
+      .form-panel { border-radius: 14px; padding: 28px 20px; }
+      .field-row { grid-template-columns: 1fr; }
+      .checkbox-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav>
+  <a href="index.html" class="nav-logo">Brand <span>&</span> Grow</a>
+  <a href="mailto:hello@brandandgrow.co" class="nav-help">Besoin d'aide ?</a>
+</nav>
+<div class="progress-bar">
+  <div class="progress-fill" id="progress-fill" style="width:14%"></div>
+</div>
+
+<!-- ── Page header ── -->
+<div class="page-header">
+  <div class="badge">Questionnaire client</div>
+  <h1>Informations sur votre entreprise</h1>
+  <p>Commençons par en savoir plus sur votre activité. Cela nous permettra de créer une marque parfaitement alignée avec votre vision.</p>
+</div>
+
+<!-- ── Layout ── -->
+<div class="brief-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Votre parcours</div>
+    <ul class="sidebar-steps" id="sidebar-steps">
+      <li class="sidebar-step active" data-step="1">
+        <div class="step-dot">1</div>
+        <span class="step-text">Informations entreprise</span>
+      </li>
+      <li class="sidebar-step" data-step="2">
+        <div class="step-dot">2</div>
+        <span class="step-text">Vos objectifs</span>
+      </li>
+      <li class="sidebar-step" data-step="3">
+        <div class="step-dot">3</div>
+        <span class="step-text">Votre client idéal</span>
+      </li>
+      <li class="sidebar-step" data-step="4">
+        <div class="step-dot">4</div>
+        <span class="step-text">Univers de marque</span>
+      </li>
+      <li class="sidebar-step" data-step="5">
+        <div class="step-dot">5</div>
+        <span class="step-text">Références & inspirations</span>
+      </li>
+      <li class="sidebar-step" data-step="6">
+        <div class="step-dot">6</div>
+        <span class="step-text">Vos supports actuels</span>
+      </li>
+      <li class="sidebar-step" data-step="7">
+        <div class="step-dot">7</div>
+        <span class="step-text">Finalisation</span>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Form panel -->
+  <div class="form-panel">
+    <form id="brief-form" action="https://formspree.io/f/mnjyaqne" method="POST">
+      <input type="hidden" name="_subject" value="Nouveau brief client — Brand & Grow" />
+      <input type="hidden" name="_gotcha" style="display:none" />
+
+      <!-- Step 1 -->
+      <div class="step-panel active" id="step-1">
+        <h2>Informations entreprise</h2>
+        <p>Parlez-nous de votre activité pour que nous puissions créer une identité qui vous ressemble vraiment.</p>
+        <div class="field">
+          <label for="nom-entreprise">Nom de l'entreprise <span style="color:var(--gold)">*</span></label>
+          <input type="text" id="nom-entreprise" name="nom_entreprise" placeholder="Ma Belle Boutique" required />
+        </div>
+        <div class="field">
+          <label for="site-web">Site web <span class="optional">(si vous en avez un)</span></label>
+          <input type="url" id="site-web" name="site_web" placeholder="https://maboutique.fr" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="instagram-b">Compte Instagram</label>
+            <input type="text" id="instagram-b" name="instagram" placeholder="@maboutique" />
+          </div>
+          <div class="field">
+            <label for="facebook">Page Facebook</label>
+            <input type="text" id="facebook" name="facebook" placeholder="Ma Belle Boutique" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="secteur">Secteur d'activité <span style="color:var(--gold)">*</span></label>
+            <select id="secteur" name="secteur" required>
+              <option value="">Choisissez...</option>
+              <option>Mode & Beauté</option>
+              <option>Bien-être & Santé</option>
+              <option>Restauration & Food</option>
+              <option>Services aux entreprises</option>
+              <option>Coaching & Formation</option>
+              <option>Art & Artisanat</option>
+              <option>Immobilier</option>
+              <option>Technologie</option>
+              <option>Retail & E-commerce</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="annee">Année de création</label>
+            <select id="annee" name="annee_creation">
+              <option value="">Choisissez...</option>
+              <option>2026 (en cours de création)</option>
+              <option>2025</option>
+              <option>2024</option>
+              <option>2023</option>
+              <option>2022</option>
+              <option>2021</option>
+              <option>2020 ou avant</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="description">Description de votre entreprise <span style="color:var(--gold)">*</span></label>
+          <textarea id="description" name="description" placeholder="Décrivez ce que vous faites, pour qui, et ce qui vous rend unique..." required></textarea>
+        </div>
+        <div class="step-nav">
+          <span></span>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="step-counter">Étape 1 sur 7</span>
+            <button type="button" class="btn-next" onclick="goToStep(2)">SUIVANT →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-panel" id="step-2">
+        <h2>Vos objectifs</h2>
+        <p>Qu'est-ce que vous souhaitez accomplir grâce à une nouvelle identité de marque ?</p>
+        <div class="field">
+          <label>Sélectionnez tous vos objectifs :</label>
+          <div class="checkbox-grid">
+            <label class="check-label"><input type="checkbox" name="objectifs" value="augmenter-ventes"> Augmenter mes ventes</label>
+            <label class="check-label"><input type="checkbox" name="objectifs" value="image-premium"> Paraître plus premium</label>
+            <label class="check-label"><input type="checkbox" name="objectifs" value="nouveau-business"> Lancer un nouveau business</label>
+            <label class="check-label"><input type="checkbox" name="objectifs" value="rebranding"> Me repositionner (rebranding)</label>
+            <label class="check-label"><input type="checkbox" name="objectifs" value="reseaux-sociaux"> Développer mes réseaux sociaux</label>
+            <label class="check-label"><input type="checkbox" name="objectifs" value="notoriete"> Développer ma notoriété</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="objectif-principal">Quel est votre objectif principal ? <span style="color:var(--gold)">*</span></label>
+          <textarea id="objectif-principal" name="objectif_principal" placeholder="Décrivez en détail ce que vous souhaitez accomplir..." required></textarea>
+        </div>
+        <div class="field">
+          <label for="budget-mensuel">Budget marketing mensuel approximatif</label>
+          <select id="budget-mensuel" name="budget_mensuel">
+            <option value="">Choisissez...</option>
+            <option>Moins de €500/mois</option>
+            <option>€500 – €1 000/mois</option>
+            <option>€1 000 – €2 000/mois</option>
+            <option>€2 000+/mois</option>
+          </select>
+        </div>
+        <div class="step-nav">
+          <button type="button" class="btn-prev" onclick="goToStep(1)">← Précédent</button>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="step-counter">Étape 2 sur 7</span>
+            <button type="button" class="btn-next" onclick="goToStep(3)">SUIVANT →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-panel" id="step-3">
+        <h2>Votre client idéal</h2>
+        <p>Décrivez la personne à qui vous vendez pour que nous créions une identité qui l'attire.</p>
+        <div class="field-row">
+          <div class="field">
+            <label for="age-client">Tranche d'âge</label>
+            <select id="age-client" name="age_client">
+              <option value="">Choisissez...</option>
+              <option>18–25 ans</option>
+              <option>25–35 ans</option>
+              <option>35–50 ans</option>
+              <option>50–65 ans</option>
+              <option>65+ ans</option>
+              <option>Tous âges</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="genre-client">Genre</label>
+            <select id="genre-client" name="genre_client">
+              <option value="">Choisissez...</option>
+              <option>Principalement féminin</option>
+              <option>Principalement masculin</option>
+              <option>Mixte</option>
+              <option>Non binaire / Tous</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="localisation-client">Localisation principale</label>
+            <select id="localisation-client" name="localisation_client">
+              <option value="">Choisissez...</option>
+              <option>France</option>
+              <option>Belgique</option>
+              <option>Suisse</option>
+              <option>Canada (Québec)</option>
+              <option>Europe francophone</option>
+              <option>International</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="revenu-client">Niveau de revenu</label>
+            <select id="revenu-client" name="revenu_client">
+              <option value="">Choisissez...</option>
+              <option>Modeste</option>
+              <option>Moyen</option>
+              <option>Aisé</option>
+              <option>Premium / Luxe</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="description-client">Décrivez votre client idéal <span style="color:var(--gold)">*</span></label>
+          <textarea id="description-client" name="description_client" placeholder="Qui est-il/elle ? Quels sont ses problèmes, ses aspirations, son style de vie ?" required></textarea>
+        </div>
+        <div class="step-nav">
+          <button type="button" class="btn-prev" onclick="goToStep(2)">← Précédent</button>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="step-counter">Étape 3 sur 7</span>
+            <button type="button" class="btn-next" onclick="goToStep(4)">SUIVANT →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step-panel" id="step-4">
+        <h2>L'univers de votre marque</h2>
+        <p>Choisissez les adjectifs qui décrivent le mieux la personnalité de votre marque.</p>
+        <div class="field">
+          <label>Personnalité de marque (sélectionnez plusieurs si besoin) :</label>
+          <div class="pill-grid" id="personality-pills">
+            <div class="pill" data-val="Luxe">✨ Luxe</div>
+            <div class="pill" data-val="Minimaliste">◻ Minimaliste</div>
+            <div class="pill" data-val="Élégant">🌸 Élégant</div>
+            <div class="pill" data-val="Moderne">⚡ Moderne</div>
+            <div class="pill" data-val="Féminin">🌷 Féminin</div>
+            <div class="pill" data-val="Masculin">🏔 Masculin</div>
+            <div class="pill" data-val="Joueur">🎨 Joueur</div>
+            <div class="pill" data-val="Audacieux">🔥 Audacieux</div>
+            <div class="pill" data-val="Naturel">🌿 Naturel</div>
+            <div class="pill" data-val="Technologique">💻 Technologique</div>
+            <div class="pill" data-val="Traditionnel">📜 Traditionnel</div>
+            <div class="pill" data-val="Avant-gardiste">🚀 Avant-gardiste</div>
+          </div>
+          <input type="hidden" id="personality-hidden" name="personnalite_marque" />
+        </div>
+        <div class="field">
+          <label for="tone-voix">Ton de voix</label>
+          <select id="tone-voix" name="ton_voix">
+            <option value="">Choisissez...</option>
+            <option>Professionnel & Formel</option>
+            <option>Chaleureux & Accessible</option>
+            <option>Inspirant & Aspirationnel</option>
+            <option>Humoristique & Léger</option>
+            <option>Éducatif & Expert</option>
+            <option>Audacieux & Direct</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="marques-admires">Marques / logos que vous admirez</label>
+          <textarea id="marques-admires" name="marques_admirees" placeholder="Nommez 3 à 5 marques dont vous aimez l'identité visuelle et expliquez pourquoi..."></textarea>
+        </div>
+        <div class="step-nav">
+          <button type="button" class="btn-prev" onclick="goToStep(3)">← Précédent</button>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="step-counter">Étape 4 sur 7</span>
+            <button type="button" class="btn-next" onclick="goToStep(5)">SUIVANT →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="step-panel" id="step-5">
+        <h2>Références & inspirations</h2>
+        <p>Partagez des exemples visuels et des liens qui nous aideront à comprendre votre vision.</p>
+        <div class="field">
+          <label for="couleurs-preferees">Couleurs que vous aimez</label>
+          <input type="text" id="couleurs-preferees" name="couleurs_preferees" placeholder="Ex : bleu marine, or, blanc crème, vert sauge..." />
+        </div>
+        <div class="field">
+          <label for="couleurs-eviter">Couleurs à éviter absolument</label>
+          <input type="text" id="couleurs-eviter" name="couleurs_eviter" placeholder="Ex : rouge vif, orange, jaune fluo..." />
+        </div>
+        <div class="field">
+          <label for="liens-inspiration">Liens Pinterest / Instagram / sites inspirants</label>
+          <textarea id="liens-inspiration" name="liens_inspiration" placeholder="Collez vos liens ici, un par ligne..."></textarea>
+        </div>
+        <div class="field">
+          <label for="concurrents">Vos 3 principaux concurrents</label>
+          <textarea id="concurrents" name="concurrents" placeholder="Nommez vos concurrents et ce que vous appréciez (ou non) de leur image..."></textarea>
+        </div>
+        <div class="field">
+          <label for="differenciation">Ce qui vous différencie de vos concurrents <span style="color:var(--gold)">*</span></label>
+          <textarea id="differenciation" name="differenciation" placeholder="Qu'est-ce qui vous rend unique ? Pourquoi vos clients vous choisissent vous ?" required></textarea>
+        </div>
+        <div class="step-nav">
+          <button type="button" class="btn-prev" onclick="goToStep(4)">← Précédent</button>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="step-counter">Étape 5 sur 7</span>
+            <button type="button" class="btn-next" onclick="goToStep(6)">SUIVANT →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="step-panel" id="step-6">
+        <h2>Vos supports actuels</h2>
+        <p>Dites-nous ce que vous avez déjà pour que nous partions de la bonne base.</p>
+        <div class="field">
+          <label for="logo-actuel">Avez-vous un logo actuel ?</label>
+          <select id="logo-actuel" name="logo_actuel">
+            <option value="">Choisissez...</option>
+            <option>Non, je n'ai pas de logo</option>
+            <option>Oui, mais il est dépassé</option>
+            <option>Oui, j'en suis globalement satisfait(e)</option>
+            <option>Oui, mais il manque de cohérence</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="polices-actuelles">Polices de caractères actuelles <span class="optional">(si vous en avez)</span></label>
+          <input type="text" id="polices-actuelles" name="polices_actuelles" placeholder="Ex : Arial, Helvetica, Garamond..." />
+        </div>
+        <div class="field">
+          <label for="supports-existants">Supports existants</label>
+          <div class="checkbox-grid">
+            <label class="check-label"><input type="checkbox" name="supports" value="site-web"> Site web</label>
+            <label class="check-label"><input type="checkbox" name="supports" value="instagram"> Instagram</label>
+            <label class="check-label"><input type="checkbox" name="supports" value="facebook"> Page Facebook</label>
+            <label class="check-label"><input type="checkbox" name="supports" value="linkedin"> LinkedIn</label>
+            <label class="check-label"><input type="checkbox" name="supports" value="flyers"> Flyers / Print</label>
+            <label class="check-label"><input type="checkbox" name="supports" value="carte-visite"> Carte de visite</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="contenu-eviter">Y a-t-il quelque chose à éviter absolument ?</label>
+          <textarea id="contenu-eviter" name="contenu_eviter" placeholder="Types de visuels, styles graphiques, sujets... à ne jamais utiliser"></textarea>
+        </div>
+        <div class="step-nav">
+          <button type="button" class="btn-prev" onclick="goToStep(5)">← Précédent</button>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="step-counter">Étape 6 sur 7</span>
+            <button type="button" class="btn-next" onclick="goToStep(7)">SUIVANT →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 7 -->
+      <div class="step-panel" id="step-7">
+        <h2>Finalisation</h2>
+        <p>Dernières informations avant d'envoyer votre brief. Vous pourrez toujours nous contacter pour ajouter des détails.</p>
+        <div class="field-row">
+          <div class="field">
+            <label for="prenom-f">Votre prénom <span style="color:var(--gold)">*</span></label>
+            <input type="text" id="prenom-f" name="prenom" placeholder="Sophie" required />
+          </div>
+          <div class="field">
+            <label for="email-f">Email <span style="color:var(--gold)">*</span></label>
+            <input type="email" id="email-f" name="email" placeholder="sophie@example.com" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="tel-f">Téléphone</label>
+          <input type="tel" id="tel-f" name="telephone" placeholder="+33 6 12 34 56 78" />
+        </div>
+        <div class="field">
+          <label for="delai-souhaite">Délai souhaité pour la livraison</label>
+          <select id="delai-souhaite" name="delai_souhaite">
+            <option value="">Choisissez...</option>
+            <option>Dès que possible (urgent)</option>
+            <option>Dans les 2 semaines</option>
+            <option>Dans le mois</option>
+            <option>Pas pressé(e)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="infos-supplementaires">Informations supplémentaires <span class="optional">(optionnel)</span></label>
+          <textarea id="infos-supplementaires" name="infos_supplementaires" placeholder="Tout ce que vous souhaitez partager avec nous que nous n'avons pas encore demandé..."></textarea>
+        </div>
+        <div class="step-nav">
+          <button type="button" class="btn-prev" onclick="goToStep(6)">← Précédent</button>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="step-counter">Étape 7 sur 7</span>
+            <button type="submit" class="btn-submit">ENVOYER MON BRIEF →</button>
+          </div>
+        </div>
+      </div>
+
+    </form>
+
+    <!-- Success state -->
+    <div id="brief-success">
+      <div class="success-icon-big">🎉</div>
+      <h2>Brief envoyé avec succès !</h2>
+      <p>Merci ! Nous avons bien reçu votre brief. Notre équipe va l'analyser et vous contacter sous 24h ouvrées pour planifier votre appel découverte.</p>
+      <a href="merci.html">Retour à l'accueil →</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Footer ── -->
+<footer>
+  <p>© 2026 Brand & Grow · <a href="index.html">Accueil</a> · <a href="mailto:hello@brandandgrow.co">hello@brandandgrow.co</a> · Besoin d'aide ? Écrivez-nous !</p>
+</footer>
+
+<script>
+  let currentStep = 1;
+  const totalSteps = 7;
+
+  function goToStep(n) {
+    if (n < 1 || n > totalSteps) return;
+    document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('step-' + n).classList.add('active');
+
+    // Update sidebar
+    document.querySelectorAll('.sidebar-step').forEach(s => {
+      const sn = parseInt(s.dataset.step);
+      s.classList.remove('active', 'completed');
+      if (sn === n) s.classList.add('active');
+      if (sn < n) s.classList.add('completed');
+    });
+
+    // Progress bar
+    const fill = (n / totalSteps * 100).toFixed(0);
+    document.getElementById('progress-fill').style.width = fill + '%';
+
+    currentStep = n;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Personality pills
+  const pills = document.querySelectorAll('.pill');
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pill.classList.toggle('selected');
+      const selected = Array.from(document.querySelectorAll('.pill.selected')).map(p => p.dataset.val);
+      document.getElementById('personality-hidden').value = selected.join(', ');
+    });
+  });
+
+  // Form submission
+  const form = document.getElementById('brief-form');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('.btn-submit');
+    btn.textContent = 'Envoi en cours…';
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('brief-success').classList.add('visible');
+        setTimeout(() => { window.location.href = 'merci.html'; }, 3000);
+      } else {
+        btn.textContent = 'Erreur — réessayez';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = 'Erreur — réessayez';
+      btn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
